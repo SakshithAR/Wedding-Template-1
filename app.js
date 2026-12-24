@@ -1,5 +1,5 @@
 /**
- * Ritesh & Swathi — Royal 3D Wedding Invitation Controller
+ * Sanjith & Swathi — Royal 3D Wedding Invitation Controller
  * Handles:
  *  - 3D Double-Door Opening + Wax Seal Crack & Split + Golden Foil Confetti Burst
  *  - Ambient Drifting Crimson Rose Petals & Glowing Gold Dust Motes (Canvas 2D)
@@ -503,14 +503,14 @@
 
   const eventsICS = {
     mehendi: {
-      title: "Mehendi — Ritesh & Swathi",
+      title: "Mehendi — Sanjith & Swathi",
       start: "20270118T133000Z",
       end: "20270118T170000Z",
       loc: "Varshini House, Tachchani, Talapady, Mangaluru",
       desc: "Henna, music and laughter — Ritesh & Swathi Wedding Celebration"
     },
     wedding: {
-      title: "Wedding Muhurtham — Ritesh & Swathi",
+      title: "Wedding Muhurtham — Sanjith & Swathi",
       start: "20270120T053000Z",
       end: "20270120T090000Z",
       loc: "Mahalakshmi Sabhabhavana Hall, Uchila",
