@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Ritesh &amp; Swathi — Royal 3D Wedding Invitation</title>
+  <meta name="description" content="Shubha Vivaha — You and your family are warmly invited to celebrate the wedding of Ritesh & Swathi on Wednesday, 20 January 2027 at Mahalakshmi Sabhabhavana Hall, Uchila." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='18' fill='%234a1317'/%3E%3Cpath d='M18 7C14.5 12 13 17 18 24C23 17 21.5 12 18 7Z' fill='%23e0bf77'/%3E%3Cpath d='M18 24C12.5 22.5 8 19.5 6 15C11 15 14.5 18.5 18 24Z' fill='%23c19a52'/%3E%3Cpath d='M18 24C23.5 22.5 28 19.5 30 15C25 15 21.5 18.5 18 24Z' fill='%23c19a52'/%3E%3C/svg%3E" />
+
+  <!-- Curated luxury typography matching the invitation -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Kannada:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Desktop Frame Backdrop -->
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <!-- Full-screen Golden Particles & Falling Rose Petals Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Central 3D Golden Flash on Door Open -->
+  <div id="light-burst" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 1: 3D ROYAL DOUBLE-DOOR INTRO WITH WAX SEAL
+       ========================================================= -->
+  <div id="door-stage" class="door-stage" role="dialog" aria-label="Wedding Invitation Cover">
+    <div class="door-viewport" id="door-viewport">
+      <!-- Inner sunlit temple peek behind cracking doors -->
+      <div class="door-behind-glow" aria-hidden="true">
+        <img src="assets/temple_hero_bg.jpg" alt="" class="door-behind-img" />
+        <div class="door-god-rays"></div>
+      </div>
+
+      <!-- 3D Left Door Leaf -->
+      <div class="door-leaf door-left" id="door-left" aria-hidden="true">
+        <img src="assets/door_left.jpg" alt="Royal left door" draggable="false" />
+        <div class="door-edge door-edge-right"></div>
+        <div class="door-sheen"></div>
+      </div>
+
+      <!-- 3D Right Door Leaf -->
+      <div class="door-leaf door-right" id="door-right" aria-hidden="true">
+        <img src="assets/door_right.jpg" alt="Royal right door" draggable="false" />
+        <div class="door-edge door-edge-left"></div>
+        <div class="door-sheen"></div>
+      </div>
+
+      <!-- Subtle floating SKIP button -->
+      <button type="button" id="skip-intro-btn" class="skip-pill" aria-label="Skip intro animation">
+        SKIP
+      </button>
+
+      <!-- Interactive Center 3D Ganesha Wax Seal -->
+      <button type="button" id="wax-seal-btn" class="wax-seal-wrap" aria-label="Break wax seal and open wedding invitation">
+        <span class="seal-halo" aria-hidden="true"></span>
+        <span class="seal-pulse-ring" aria-hidden="true"></span>
+        <img src="assets/wax_seal.png" alt="Lord Ganesha Wax Seal" class="seal-whole" draggable="false" />
+        <img src="assets/wax_seal_left.png" alt="" class="seal-half seal-half-left" aria-hidden="true" draggable="false" />
+        <img src="assets/wax_seal_right.png" alt="" class="seal-half seal-half-right" aria-hidden="true" draggable="false" />
+      </button>
+
+      <!-- Front Gold Text Overlay -->
+      <div class="door-overlay-copy" id="door-overlay-copy">
+        <p class="door-kicker">SPECIALLY FOR</p>
+        <h2 class="door-family-title">You &amp; Your Family</h2>
+      </div>
+
+      <!-- Tap to Open CTA -->
+      <button type="button" id="tap-open-btn" class="tap-open-cta">
+        <span class="tap-glow" aria-hidden="true"></span>
+        <span class="tap-label">TAP TO OPEN</span>
+        <span class="tap-ornament" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SCROLLABLE ROYAL INVITATION STAGE
+       ========================================================= -->
+  <div class="invite-shell" id="invite-shell">
+    <!-- Subtle persistent floating parchment vine accents -->
+    <div class="side-filigree side-filigree-left" aria-hidden="true"></div>
+    <div class="side-filigree side-filigree-right" aria-hidden="true"></div>
+
+    <main id="invite-main">
+      <!-- SECTION 1: CINEMATIC HERO TEMPLE ARCH -->
+      <section id="hero" class="hero-section">
+        <div class="hero-bg-layer" id="hero-bg-layer">
+          <img src="assets/temple_hero_bg.jpg" alt="Sunlit South Indian temple courtyard framed by jasmine garlands and carved sandstone arch" class="hero-bg-img" />
+          <div class="hero-sky-veil" aria-hidden="true"></div>
+          <div class="hero-bottom-fade" aria-hidden="true"></div>
+        </div>
+
+        <!-- Swaying miniature corner bell overlay -->
+        <div class="hero-content reveal-seq" id="hero-content">
+          <!-- Gold Kalash Line Icon -->
+          <div class="kalash-icon" aria-hidden="true">
+            <svg width="46" height="52" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M28 4C25 11 22 16 22 21H34C34 16 31 11 28 4Z" />
+              <path d="M22 21C15 15 9 13 6 14C10 20 16 24 23 24" />
+              <path d="M34 21C41 15 47 13 50 14C46 20 40 24 33 24" />
+              <path d="M19 25H37" />
+              <path d="M21 25C16 29 13 36 13 43C13 52 20 58 28 58C36 58 43 52 43 43C43 36 40 29 35 25" />
+              <path d="M15 40C20 43 36 43 41 40" stroke-dasharray="2 3" />
+              <circle cx="28" cy="49" r="3" />
+            </svg>
+          </div>
+
+          <p class="hero-kannada">ಶುಭ ವಿವಾಹ</p>
+          <p class="hero-eyebrow">THE WEDDING OF</p>
+
+          <h1 class="hero-names">
+            <span class="name-line gold-foil">Ritesh</span>
+            <span class="name-amp">&amp;</span>
+            <span class="name-line gold-foil">Swathi</span>
+          </h1>
+
+          <p class="hero-tagline">Two hearts. One journey. Forever.</p>
+
+          <div class="ornate-line-lotus" aria-hidden="true">
+            <span></span>
+            <svg width="24" height="16" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M14 2C11.5 6 10 9.5 14 14C18 9.5 16.5 6 14 2Z" />
+              <path d="M14 14C9.5 13 5.5 10.5 4 7C8 7 11.5 9.5 14 14Z" />
+              <path d="M14 14C18.5 13 22.5 10.5 24 7C20 7 16.5 9.5 14 14Z" />
+              <path d="M8 16C11 15 17 15 20 16" />
+            </svg>
+            <span></span>
+          </div>
+
+          <p class="hero-time-label">WEDNESDAY · 11:00 AM</p>
+          <p class="hero-date-main">20 JANUARY 2027</p>
+          <p class="hero-venue-sub">Mahalakshmi Sabhabhavana Hall, Uchila</p>
+        </div>
+
+        <!-- 3D Parallax Bride & Groom Ghost-to-Solid Cutout -->
+        <div class="hero-couple-layer" id="hero-couple-layer">
+          <img src="assets/couple_cutout.png" alt="Ritesh and Swathi standing before the sunlit temple lake" class="hero-couple-img" draggable="false" />
+        </div>
+      </section>
+
+      <!-- SECTION 2: SACRED INVOCATIONS & WELCOME -->
+      <section id="blessings" class="section-parchment blessings-section">
+        <div class="floral-edge floral-edge-left" aria-hidden="true">
+          <img src="assets/garland_bell.png" alt="" class="edge-garland" />
+        </div>
+        <div class="floral-edge floral-edge-right" aria-hidden="true">
+          <img src="assets/garland_bell.png" alt="" class="edge-garland" />
+        </div>
+
+        <div class="invocations reveal-up">
+          <p>|| Shree Ganeshaya Namaha ||</p>
+          <p>|| Shree Mahalingeshwaraya Namaha ||</p>
+          <p>|| Shree Durgaparameshwari Prasanna ||</p>
+          <p>|| Shree Kuladevatha Prasanna ||</p>
+        </div>
+
+        <div class="arch-photo-frame tilt-3d reveal-up" data-lightbox="assets/venue_temple.jpg" data-caption="Shree Mahalakshmi Temple, Uchila">
+          <div class="arch-inner-border">
+            <img src="assets/venue_temple.jpg" alt="Shree Mahalakshmi Temple Gopuram at twilight" />
+            <div class="arch-photo-shine" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Rotating Dotted R/S Crest -->
+        <div class="monogram-crest reveal-up" aria-hidden="true">
+          <svg class="crest-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" />
+            <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="0.9" />
+            <path d="M60 4L63 10L60 12L57 10Z M60 116L63 110L60 108L57 110Z M4 60L10 57L12 60L10 63Z M116 60L110 57L108 60L110 63Z" fill="currentColor" />
+            <circle cx="24" cy="24" r="2" fill="currentColor" />
+            <circle cx="96" cy="24" r="2" fill="currentColor" />
+            <circle cx="24" cy="96" r="2" fill="currentColor" />
+            <circle cx="96" cy="96" r="2" fill="currentColor" />
+          </svg>
+          <span class="crest-letters"><em>R</em><span class="crest-slash">/</span><em>S</em></span>
+        </div>
+
+        <div class="welcome-block reveal-up">
+          <h2 class="script-gold welcome-title">Welcome</h2>
+          <p class="tracked-sub">TO OUR WEDDING CELEBRATION</p>
+
+          <div class="diamond-divider" aria-hidden="true">
+            <span class="d-line"></span>
+            <span class="d-dot"></span>
+            <span class="d-diamond"></span>
+            <span class="d-dot"></span>
+            <span class="d-line"></span>
+          </div>
+
+          <div class="couple-announcement">
+            <p class="honorific">Chi.</p>
+            <p class="announce-name">RITESH</p>
+            <p class="weds-script">weds</p>
+            <p class="honorific">Chi. Sou.</p>
+            <p class="announce-name">SWATHI</p>
+          </div>
+
+          <div class="vertical-motif" aria-hidden="true">
+            <span class="v-line"></span>
+            <svg class="flower-motif" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="18" cy="18" r="3" />
+              <ellipse cx="18" cy="9" rx="3.5" ry="6" />
+              <ellipse cx="18" cy="27" rx="3.5" ry="6" />
+              <ellipse cx="9" cy="18" rx="6" ry="3.5" />
+              <ellipse cx="27" cy="18" rx="6" ry="3.5" />
+              <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+              <circle cx="24" cy="12" r="1.2" fill="currentColor" />
+              <circle cx="12" cy="24" r="1.2" fill="currentColor" />
+              <circle cx="24" cy="24" r="1.2" fill="currentColor" />
+            </svg>
+            <span class="v-line"></span>
+          </div>
+
+          <blockquote class="royal-quote">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            Two souls with but a single thought,<br />
+            two hearts that beat as one.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MEET OUR FAMILIES -->
+      <section id="families" class="section-parchment families-section">
+        <div class="section-header reveal-up">
+          <div class="ornate-line-lotus" aria-hidden="true">
+            <span></span>
+            <svg width="26" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M14 2C11.5 6 10 9.5 14 14C18 9.5 16.5 6 14 2Z" />
+              <path d="M14 14C9.5 13 5.5 10.5 4 7C8 7 11.5 9.5 14 14Z" />
+              <path d="M14 14C18.5 13 22.5 10.5 24 7C20 7 16.5 9.5 14 14Z" />
+            </svg>
+            <span></span>
+          </div>
+          <h2 class="section-title">MEET OUR FAMILIES</h2>
+          <p class="section-sub">With the blessings of our elders</p>
+        </div>
+
+        <!-- Groom Card -->
+        <article class="family-card tilt-3d reveal-up">
+          <div class="initial-arch">
+            <span>R</span>
+          </div>
+          <p class="role-label">THE GROOM</p>
+          <p class="honorific">Chi.</p>
+          <h3 class="family-person-name gold-foil">Ritesh</h3>
+          <p class="relation-label">Son of</p>
+          <p class="parent-names">
+            SMT. SANDHYA ANAND MOOLYA<br />
+            &amp; LATE SHRI ANAND V. MOOLYA
+          </p>
+          <p class="place-label">OJHAR, NASHIK</p>
+        </article>
+
+        <!-- Spinning Mandala Ampersand -->
+        <div class="mandala-amp reveal-up" aria-hidden="true">
+          <svg class="mandala-spin" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="0.6">
+            <circle cx="90" cy="90" r="68" stroke-dasharray="3 4" />
+            <circle cx="90" cy="90" r="54" />
+            <g opacity="0.7">
+              <ellipse cx="90" cy="40" rx="12" ry="26" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(30 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(60 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(90 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(120 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(150 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(180 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(210 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(240 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(270 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(300 90 90)" />
+              <ellipse cx="90" cy="40" rx="12" ry="26" transform="rotate(330 90 90)" />
+            </g>
+          </svg>
+          <span class="amp-center">&amp;</span>
+        </div>
+
+        <!-- Bride Card -->
+        <article class="family-card tilt-3d reveal-up">
+          <div class="initial-arch">
+            <span>S</span>
+          </div>
+          <p class="role-label">THE BRIDE</p>
+          <p class="honorific">Chi. Sou.</p>
+          <h3 class="family-person-name gold-foil">Swathi</h3>
+          <p class="relation-label">Daughter of</p>
+          <p class="parent-names">
+            SMT. JAYANTHI<br />
+            &amp; SHRI SANTOSH KULAL
+          </p>
+          <p class="relation-label mt-14">Sister of</p>
+          <p class="parent-names">
+            KARDE SANDEEP KULAL<br />
+            &amp; SANDESH KULAL
+          </p>
+          <p class="place-label">PERDOOR</p>
+        </article>
+      </section>
+
+      <!-- SECTION 4: MOMENTS GALLERY -->
+      <section id="moments" class="section-parchment moments-section">
+        <div class="vertical-motif reveal-up" aria-hidden="true">
+          <span class="v-line short"></span>
+          <span class="d-diamond"></span>
+          <span class="v-line short"></span>
+        </div>
+
+        <div class="section-header reveal-up">
+          <div class="lotus-solo" aria-hidden="true">
+            <svg width="32" height="22" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M18 2C14.5 7 13 12 18 18C23 12 21.5 7 18 2Z" />
+              <path d="M18 18C12.5 16.5 7.5 13.5 5 9C10.5 9 14.5 12.5 18 18Z" />
+              <path d="M18 18C23.5 16.5 28.5 13.5 31 9C25.5 9 21.5 12.5 18 18Z" />
+              <path d="M10 20C14 19 22 19 26 20" />
+            </svg>
+          </div>
+          <h2 class="section-title">MOMENTS</h2>
+          <p class="section-sub">Glimpses we will treasure forever</p>
+        </div>
+
+        <!-- Arched Engagement Photo -->
+        <div class="arch-photo-frame tilt-3d reveal-up" data-lightbox="assets/moments_stage.jpg" data-caption="Engagement Celebrations — Ritesh & Swathi">
+          <div class="arch-inner-border">
+            <img src="assets/moments_stage.jpg" alt="Ritesh and Swathi smiling at their engagement ceremony holding red roses" />
+            <div class="arch-photo-shine" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <p class="moments-quote reveal-up">
+          In every step we take together,<br />
+          may love lead the way.
+        </p>
+
+        <!-- Tilted Offset Gold Frame Photo -->
+        <div class="tilted-photo-wrap tilt-3d reveal-up" data-lightbox="assets/moments_hero_couple.jpg" data-caption="Two Hearts, One Promise — Ritesh & Swathi">
+          <div class="tilted-gold-back" aria-hidden="true"></div>
+          <figure class="tilted-photo-card">
+            <img src="assets/moments_hero_couple.jpg" alt="Ritesh and Swathi dressed in royal bridal crimson and ivory sherwani" />
+            <div class="photo-sun-sheen" aria-hidden="true"></div>
+          </figure>
+        </div>
+
+        <p class="script-gold moments-sign reveal-up">Ritesh &amp; Swathi</p>
+      </section>
+
+      <!-- SECTION 5: WEDDING CELEBRATIONS TIMELINE -->
+      <section id="celebrations" class="section-parchment celebrations-section">
+        <div class="vertical-motif reveal-up" aria-hidden="true">
+          <span class="v-line short"></span>
+          <svg class="flower-motif" width="30" height="30" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="18" cy="18" r="2.8" />
+            <ellipse cx="18" cy="9" rx="3.2" ry="5.5" />
+            <ellipse cx="18" cy="27" rx="3.2" ry="5.5" />
+            <ellipse cx="9" cy="18" rx="5.5" ry="3.2" />
+            <ellipse cx="27" cy="18" rx="5.5" ry="3.2" />
+          </svg>
+          <span class="v-line short"></span>
+        </div>
+
+        <div class="section-header reveal-up">
+          <h2 class="section-title">WEDDING<br />CELEBRATIONS</h2>
+          <p class="section-sub">Three celebrations, one beautiful beginning</p>
+        </div>
+
+        <div class="timeline-list">
+          <div class="timeline-spine" aria-hidden="true"></div>
+
+          <!-- Event 1: Mehendi -->
+          <article class="event-row reveal-up">
+            <div class="event-node" aria-hidden="true">
+              <div class="node-ring">
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 13V6.5a1.3 1.3 0 0 1 2.6 0V12" />
+                  <path d="M14.6 11V5.5a1.3 1.3 0 0 1 2.6 0V12" />
+                  <path d="M17.2 12V7.5a1.3 1.3 0 0 1 2.6 0V15c0 4.5-3 8-7.2 8-3.8 0-6.2-2.6-6.2-6.2v-3.5a1.3 1.3 0 0 1 2.6 0V15" />
+                  <circle cx="13.8" cy="17.2" r="1.4" />
+                  <path d="M9.4 13V8.2a1.3 1.3 0 0 1 2.6 0" />
+                </svg>
+              </div>
+            </div>
+            <div class="event-body">
+              <div class="event-meta-top">
+                <span class="event-date-tag">MON · 18 JAN</span>
+                <span class="pill-next">UP NEXT</span>
+              </div>
+              <h3 class="event-name">Mehendi</h3>
+              <p class="event-desc">Henna, music and laughter</p>
+              <p class="event-time"><span>TIME</span> <strong>7:00 PM</strong></p>
+              <p class="event-address">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span><em>&ldquo;Varshini House&rdquo;</em><br />Tachchani, near Disha Mall, Talapady, Mangaluru</span>
+              </p>
+              <div class="event-actions">
+                <button type="button" class="link-btn" data-map="Varshini House, Talapady, Mangaluru">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+                  DIRECTIONS
+                </button>
+                <button type="button" class="link-btn" data-ics="mehendi">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/></svg>
+                  SAVE THE DATE
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 2: Wedding Ceremony -->
+          <article class="event-row reveal-up">
+            <div class="event-node" aria-hidden="true">
+              <div class="node-ring node-featured">
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 5c2.2 2.8 3.2 5 1.8 7.5-.7 1.2-1.8 1.8-1.8 1.8s-1.2-.8-1.8-2c-1-2.2 0-4.8 1.8-7.3Z" />
+                  <path d="M9.5 16.5h9l-1 4.5h-7l-1-4.5Z" />
+                  <path d="M7.5 16.5h13" />
+                  <path d="M6.5 21.5h15" />
+                  <path d="M11 16.5c0-1.5 1-2.5 3-2.5s3 1 3 2.5" />
+                </svg>
+              </div>
+            </div>
+            <div class="event-body">
+              <div class="event-meta-top">
+                <span class="event-date-tag">WED · 20 JAN</span>
+              </div>
+              <h3 class="event-name">Wedding Ceremony</h3>
+              <p class="event-desc">Muhurtham · Meena Lagnam</p>
+              <p class="event-time"><span>MUHURTHAM</span> <strong>11:00 AM</strong></p>
+              <p class="event-address">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span>Mahalakshmi Sabhabhavana<br />Uchila</span>
+              </p>
+              <div class="event-actions">
+                <button type="button" class="link-btn" data-map="Mahalakshmi Sabhabhavana, Uchila, Karnataka">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+                  DIRECTIONS
+                </button>
+                <button type="button" class="link-btn" data-ics="wedding">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/></svg>
+                  SAVE THE DATE
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 3: Reception -->
+          <article class="event-row reveal-up">
+            <div class="event-node" aria-hidden="true">
+              <div class="node-ring">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 22h8M12 15v7M6 3h12l-1.5 7.5a4.5 4.5 0 0 1-9 0L6 3Z" />
+                  <path d="M7.5 8h9" stroke-dasharray="1.5 2" />
+                  <path d="M12 1v1M5 2l1 1M19 2l-1 1" />
+                </svg>
+              </div>
+            </div>
+            <div class="event-body">
+              <div class="event-meta-top">
+                <span class="event-date-tag">SUN · 24 JAN</span>
+              </div>
+              <h3 class="event-name">Reception</h3>
+              <p class="event-desc">A celebration with family and friends</p>
+              <p class="event-time"><span>TIME</span> <strong>11:00 AM</strong></p>
+              <p class="event-address">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span>Kotecha Hall<br />Uppinangady Road, Puttur</span>
+              </p>
+              <div class="event-actions">
+                <button type="button" class="link-btn" data-map="Kotecha Hall, Uppinangady Road, Puttur, Karnataka">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+                  DIRECTIONS
+                </button>
+                <button type="button" class="link-btn" data-ics="reception">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/></svg>
+                  SAVE THE DATE
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 6: MUHURTHAM ARCH CARD, COUNTDOWN & LIT BRASS DIYAS -->
+      <section id="muhurtham" class="section-parchment muhurtham-section">
+        <div class="muhurtham-stage">
+          <!-- Swaying Left & Right Hanging Brass Bell Garlands -->
+          <img src="assets/garland_bell.png" alt="" class="muhurtham-garland mg-left" aria-hidden="true" />
+          <img src="assets/garland_bell.png" alt="" class="muhurtham-garland mg-right" aria-hidden="true" />
+
+          <!-- Ornate Double-Bordered Temple Arch Card -->
+          <div class="muhurtham-arch-card tilt-3d reveal-up">
+            <svg class="muhurtham-arch-svg" viewBox="0 0 360 450" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M12 450 V165 Q12 120 45 102 Q90 80 112 46 Q142 18 180 6 Q218 18 248 46 Q270 80 315 102 Q348 120 348 165 V450" fill="none" stroke="#c39d52" stroke-width="1.5" />
+              <path d="M22 450 V170 Q22 130 52 112 Q96 90 118 56 Q146 30 180 18 Q214 30 242 56 Q264 90 308 112 Q338 130 338 170 V450" fill="none" stroke="#d5b673" stroke-width="1" />
+            </svg>
+
+            <div class="muhurtham-inner">
+              <div class="kalash-icon sm" aria-hidden="true">
+                <svg width="36" height="40" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M28 4C25 11 22 16 22 21H34C34 16 31 11 28 4Z" />
+                  <path d="M22 21C15 15 9 13 6 14C10 20 16 24 23 24" />
+                  <path d="M34 21C41 15 47 13 50 14C46 20 40 24 33 24" />
+                  <path d="M19 25H37" />
+                  <path d="M21 25C16 29 13 36 13 43C13 52 20 58 28 58C36 58 43 52 43 43C43 36 40 29 35 25" />
+                </svg>
+              </div>
+              <p class="m-label">MUHURTHAM</p>
+              <p class="m-day">WEDNESDAY</p>
+              <p class="m-date-num gold-foil">20</p>
+              <p class="m-month-year">JANUARY 2027</p>
+
+              <div class="diamond-divider compact" aria-hidden="true">
+                <span class="d-line"></span>
+                <span class="d-dot"></span>
+                <span class="d-diamond"></span>
+                <span class="d-dot"></span>
+                <span class="d-line"></span>
+              </div>
+
+              <p class="m-time">11:00 AM</p>
+              <p class="m-venue">
+                MEENA LAGNAM<br />
+                MAHALAKSHMI SABHABHAVANA<br />
+                UCHILA
+              </p>
+
+              <!-- Live Countdown -->
+              <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+                <div class="cd-box"><span id="cd-days">--</span><small>Days</small></div>
+                <div class="cd-box"><span id="cd-hours">--</span><small>Hrs</small></div>
+                <div class="cd-box"><span id="cd-mins">--</span><small>Min</small></div>
+                <div class="cd-box"><span id="cd-secs">--</span><small>Sec</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Twin Lit Brass Peacock Diyas with Animated Flickering Flame Halos -->
+        <div class="diya-showcase reveal-up">
+          <div class="diya-halo diya-halo-l" aria-hidden="true"></div>
+          <div class="diya-halo diya-halo-r" aria-hidden="true"></div>
+          <img src="assets/brass_diyas.png" alt="Twin antique brass peacock standing diya lamps lit with roses and jasmine" class="brass-diyas-img" />
+        </div>
+
+        <p class="blessing-gift reveal-up">
+          Your presence and blessings<br />
+          are the greatest gifts for us.
+        </p>
+
+        <blockquote class="royal-quote reveal-up">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          Where there is love,<br />
+          there is life.
+        </blockquote>
+      </section>
+
+      <!-- SECTION 7: THE VENUE -->
+      <section id="venue" class="section-parchment venue-section">
+        <div class="section-header reveal-up">
+          <div class="ornate-line-lotus" aria-hidden="true">
+            <span></span>
+            <svg width="24" height="16" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M14 2C11.5 6 10 9.5 14 14C18 9.5 16.5 6 14 2Z" />
+              <path d="M14 14C9.5 13 5.5 10.5 4 7C8 7 11.5 9.5 14 14Z" />
+              <path d="M14 14C18.5 13 22.5 10.5 24 7C20 7 16.5 9.5 14 14Z" />
+            </svg>
+            <span></span>
+          </div>
+          <h2 class="section-title">THE VENUE</h2>
+          <p class="section-sub">A beautiful place to witness our new beginning</p>
+        </div>
+
+        <div class="arch-photo-frame tilt-3d reveal-up" data-lightbox="assets/venue_temple.jpg" data-caption="Mahalakshmi Sabhabhavana, Uchila">
+          <div class="arch-inner-border">
+            <img src="assets/venue_temple.jpg" alt="Shree Mahalakshmi Temple Uchila Venue" />
+            <div class="arch-photo-shine" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="venue-details reveal-up">
+          <h3 class="venue-title">Mahalakshmi Sabhabhavana Hall</h3>
+          <p class="venue-address">NH-66, Uchila, Kapu Taluk, Udupi District, Karnataka</p>
+          <div class="venue-btn-row">
+            <button type="button" class="royal-btn primary" data-map="Mahalakshmi Sabhabhavana Hall, Uchila, Karnataka">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              OPEN IN MAPS
+            </button>
+            <button type="button" class="royal-btn outline" id="copy-venue-btn">
+              COPY ADDRESS
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: RSVP & BLESSINGS WALL -->
+      <section id="rsvp" class="section-parchment rsvp-section">
+        <div class="rsvp-card reveal-up">
+          <p class="tracked-sub">KINDLY RESPOND</p>
+          <h2 class="script-gold rsvp-title">Send Your Blessings</h2>
+          <form id="rsvp-form" class="rsvp-form">
+            <label class="field">
+              <span>Your Name</span>
+              <input type="text" id="guest-name" placeholder="e.g., Arjun &amp; Priya" required />
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Attending</span>
+                <select id="guest-status">
+                  <option value="Joyfully Attending">Joyfully Attending</option>
+                  <option value="Sending Warm Wishes">Sending Warm Wishes</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Guests</span>
+                <select id="guest-count">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4+ Family</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Wishes for Ritesh &amp; Swathi</span>
+              <textarea id="guest-message" rows="2" placeholder="May Lord Ganesha bless your new journey together..."></textarea>
+            </label>
+            <button type="submit" class="royal-btn primary full-btn">SEND RSVP &amp; BLESSINGS</button>
+          </form>
+
+          <div class="wishes-wall" id="wishes-wall" aria-live="polite"></div>
+        </div>
+
+        <!-- Royal Closing Footer -->
+        <footer class="royal-footer reveal-up">
+          <div class="monogram-crest sm" aria-hidden="true">
+            <svg class="crest-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="0.9" />
+            </svg>
+            <span class="crest-letters"><em>R</em><span class="crest-slash">/</span><em>S</em></span>
+          </div>
+          <p class="footer-names">Ritesh &amp; Swathi</p>
+          <p class="footer-date">20 · 01 · 2027</p>
+          <button type="button" class="replay-door-btn" id="replay-door-btn">
+            Replay 3D Door Opening
+          </button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       FLOATING PERSISTENT BOTTOM HUD (EXACT MATCH TO SCREENSHOTS)
+       ========================================================= -->
+  <div class="hud-bar" id="hud-bar">
+    <!-- Left: Auto-Scroll Progress Ring + Pill -->
+    <div class="hud-left">
+      <button type="button" id="autoscroll-btn" class="hud-circle hud-cream" aria-label="Toggle auto-scroll" title="Auto-Scroll">
+        <svg class="progress-ring" viewBox="0 0 56 56" aria-hidden="true">
+          <circle cx="28" cy="28" r="24" class="ring-track" />
+          <circle cx="28" cy="28" r="24" class="ring-fill" id="scroll-progress-circle" />
+        </svg>
+        <span class="hud-icon" id="autoscroll-icon">
+          <!-- Play / Pause swapped via JS -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </span>
+      </button>
+      <button type="button" id="autoscroll-pill" class="hud-pill" aria-label="Toggle auto-scroll">AUTO-SCROLL</button>
+    </div>
+
+    <!-- Right: Lotus Quick-Nav + Music Equalizer Toggle -->
+    <div class="hud-right">
+      <button type="button" id="nav-menu-btn" class="hud-circle hud-cream" aria-label="Open section menu" title="Menu">
+        <svg width="22" height="22" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 2C14.5 7 13 12 18 18C23 12 21.5 7 18 2Z" />
+          <path d="M18 18C12.5 16.5 7.5 13.5 5 9C10.5 9 14.5 12.5 18 18Z" />
+          <path d="M18 18C23.5 16.5 28.5 13.5 31 9C25.5 9 21.5 12.5 18 18Z" />
+          <path d="M10 20C14 19 22 19 26 20" />
+        </svg>
+      </button>
+
+      <button type="button" id="music-btn" class="hud-circle hud-maroon" aria-label="Toggle wedding music" title="Music">
+        <svg class="eq-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M14 4v10.5a2.5 2.5 0 1 1-1.8-2.4V6l6-1.5v7.5a2.5 2.5 0 1 1-1.8-2.4V4.8" />
+          <line x1="4" y1="18" x2="4" y2="14" class="eq-bar b1" />
+          <line x1="7" y1="18" x2="7" y2="11" class="eq-bar b2" />
+          <line x1="10" y1="18" x2="10" y2="15" class="eq-bar b3" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick-Nav & Dummy Song Track Popover -->
+  <div id="lotus-popover" class="lotus-popover" hidden>
+    <p class="pop-heading">NAVIGATE</p>
+    <div class="pop-links">
+      <a href="#hero">Opening</a>
+      <a href="#blessings">Blessings</a>
+      <a href="#families">Families</a>
+      <a href="#moments">Moments</a>
+      <a href="#celebrations">Events</a>
+      <a href="#muhurtham">Muhurtham</a>
+      <a href="#venue">Venue</a>
+      <a href="#rsvp">RSVP</a>
+    </div>
+    <p class="pop-heading mt-12">WEDDING MUSIC (DUMMY)</p>
+    <div class="track-list" id="track-list">
+      <button type="button" class="track-item active" data-track="0"><span>Mangala Dhun</span><small>Bansuri &amp; Tanpura</small></button>
+      <button type="button" class="track-item" data-track="1"><span>Shehnai Sunrise</span><small>Royal Raga</small></button>
+      <button type="button" class="track-item" data-track="2"><span>Temple Evening</span><small>Veena &amp; Chimes</small></button>
+    </div>
+    <button type="button" class="pop-replay" id="pop-replay-btn">↺ Replay 3D Door Intro</button>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
